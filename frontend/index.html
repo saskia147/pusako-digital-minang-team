@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F0E7">
+  <meta name="description" content="Pusako Digital Minang adalah ruang digital untuk mengenal, mempelajari, dan merawat warisan budaya Minangkabau.">
+  <meta property="og:title" content="Pusako Digital Minang">
+  <meta property="og:description" content="Menjelajahi adat, bahasa, seni, kuliner, dan falsafah Minangkabau.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/hero_night.jpg">
+  <link rel="icon" type="image/png" href="assets/logo_rumah_gadang.png">
+  <link rel="preload" as="image" href="assets/hero_night.jpg" fetchpriority="high">
+  <title>Pusako Digital Minang — Merawat Warisan, Menghubungkan Generasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261205-team1">
+</head>
+<body class="light">
+  <a class="skip-link" href="#app">Lewati ke konten utama</a>
+  <header class="site-header">
+    <a class="brand" href="#/beranda" aria-label="Pusako, halaman beranda">
+      <img class="brand-mark" src="assets/logo_rumah_gadang.png" width="480" height="240" alt="">
+      <span class="brand-copy"><span>PUSAKO</span><small>DIGITAL MINANG</small></span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+      <a href="#/beranda" data-nav="beranda">Beranda</a>
+      <a href="#/budaya" data-nav="budaya">Budaya</a>
+      <a href="#/baraja" data-nav="baraja">Baraja Minang</a>
+      <a href="#/event" data-nav="event">Event &amp; Festival</a>
+      <a href="#/tentang" data-nav="tentang">Tentang Kami</a>
+      <a href="#/akun" data-nav="akun">Akun</a>
+    </nav>
+    <div class="header-tools">
+      <form class="global-search" id="global-search" role="search" autocomplete="off" aria-label="Pencarian seluruh koleksi">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="global-search-input" type="search" placeholder="Cari koleksi..." aria-label="Cari di seluruh website" aria-controls="global-search-results" aria-expanded="false" aria-haspopup="listbox" aria-autocomplete="list" role="combobox">
+        <div class="global-search-results" id="global-search-results" role="listbox" aria-label="Hasil pencarian" hidden></div>
+      </form>
+      <button class="search-mobile-toggle" id="search-mobile-toggle" type="button" aria-label="Buka pencarian" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan mode gelap" title="Aktifkan mode gelap" aria-pressed="false">
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A8.7 8.7 0 0 1 10 3.5 8.7 8.7 0 1 0 20.5 14Z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="app" tabindex="-1"><div class="loading-screen"><span class="spinner"></span><p>Menyiapkan cerita Pusako...</p></div></main>
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-main page-container">
+      <a class="brand footer-brand" href="#/beranda" aria-label="Pusako, halaman beranda"><img class="brand-mark" src="assets/logo_rumah_gadang.png" width="480" height="240" alt=""><span class="brand-copy"><span>PUSAKO</span><small>DIGITAL MINANG</small></span></a>
+      <div class="footer-about">Merawat ingatan. Menghubungkan generasi. Rumah digital bagi pusako Minangkabau.</div>
+      <div class="footer-links"><strong>JELAJAHI</strong><a href="#/budaya">Budaya &amp; Kuliner</a><a href="#/baraja">Baraja Minang</a><a href="#/event">Event &amp; Festival</a></div>
+      <div class="footer-links"><strong>MARI TERHUBUNG</strong><a href="#/tentang">Tentang Kami</a><a href="#/tentang#kontak">Sampaikan cerita warisan Anda</a><a href="#/tentang#kontak">Hubungi Kami ↗</a></div>
+      <div class="footer-quote"><span>Adat basandi syarak,<br>syarak basandi Kitabullah.</span><small>Warisan nilai, penuntun kehidupan.</small></div>
+    </div>
+    <div class="footer-bottom page-container"><span>© <span id="footer-year">2026</span> Pusako Digital Minang.</span><span>SUMATERA BARAT · INDONESIA</span><a href="#/tentang#kontak">Kontak</a></div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="content.js"></script>
+  <script src="expanded-content.js"></script>
+  <script src="minangkabau-update.js"></script>
+  <script src="topic-expansion.js"></script>
+  <script src="culinary-expansion.js"></script>
+  <script src="baraja-data.js?v=20261204b"></script>
+  <script src="dictionary-full.js"></script>
+  <script src="api-client.js"></script>
+  <script src="app.js?v=20261205-team1"></script>
+</body>
+</html>

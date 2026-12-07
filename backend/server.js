@@ -8,13 +8,13 @@ const jwt = require('jsonwebtoken');
 const mysql = require('mysql2/promise');
 
 const app = express();
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 // Koneksi Database MySQL
 const db = mysql.createPool({
-    host: 'localhost',
-    user: 'root',
-    password: '',
-    database: 'pusako_digital_minang',
+    host: process.env.DB_HOST || 'localhost',
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME || 'pusako_digital_minang',
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0

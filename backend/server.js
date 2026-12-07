@@ -2,6 +2,7 @@ require('dotenv').config();
 
 const express = require('express');
 const path = require('path');
+const fs = require('fs');
 const cors = require('cors');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
@@ -12,9 +13,19 @@ const PORT = process.env.PORT || 3001;
 // Koneksi Database MySQL
 const db = mysql.createPool({
     host: process.env.DB_HOST || 'localhost',
+    port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME || 'pusako_digital_minang',
+
+    ssl: process.env.DB_SSL === 'true'
+        ? {
+            ca: fs.readFileSync(
+                path.join(__dirname, 'certs', 'isrgrootx1.pem')
+            )
+        }
+        : undefined,
+
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
@@ -94,7 +105,7 @@ app.post('/api/register', async (req, res) => {
         res.status(201).json({
             message: 'Registrasi berhasil!',
             user: {
-                id: hasil.insertId,
+                id: idBaru,
                 nama: nama.trim(),
                 email: emailBersih
             }
@@ -312,35 +323,41 @@ app.put('/api/profile', verifyToken, async (req, res) => {
 });
 
 // API Pesan / Kontak
+// API Pesan / Kontak
 app.post('/api/contact', async (req, res) => {
-
     try {
-       const { nama, email, subjek, pesan } = req.body;
-       const subjekBersih = typeof subjek === 'string' ? subjek.trim() : '';
+        const { nama, email, subjek, pesan } = req.body;
 
-    if (
-        typeof nama !== 'string' || !nama.trim() ||
-        typeof email !== 'string' ||
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
-        typeof pesan !== 'string' || !pesan.trim()
-    ) {
-        return res.status(400).json({
-            message: 'Nama, email, dan pesan wajib diisi dengan format yang benar.'
-        });
-    }
+        if (
+            typeof nama !== 'string' || !nama.trim() ||
+            typeof email !== 'string' ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+            typeof pesan !== 'string' || !pesan.trim()
+        ) {
+            return res.status(400).json({
+                message: 'Nama, email, dan pesan wajib diisi dengan format yang benar.'
+            });
+        }
 
         const namaBersih = nama.trim();
         const emailBersih = email.trim().toLowerCase();
+        const subjekBersih = typeof subjek === 'string' ? subjek.trim() : '';
         const pesanBersih = pesan.trim();
 
-        const [hasil] = await db.execute(
-                'INSERT INTO messages (nama, email, subjek, pesan, tanggal) VALUES (?, ?, ?, ?, ?)',
-                [namaBersih, emailBersih, subjekBersih, pesanBersih, new Date()]
+        const [rows] = await db.execute(
+            'SELECT COALESCE(MAX(id), 0) + 1 AS idBaru FROM messages'
+        );
+
+        const idBaru = rows[0].idBaru;
+
+        await db.execute(
+            'INSERT INTO messages (id, nama, email, subjek, pesan) VALUES (?, ?, ?, ?, ?)',
+            [idBaru, namaBersih, emailBersih, subjekBersih, pesanBersih]
         );
 
         res.status(201).json({
             message: 'Pesan berhasil dikirim!',
-            id: hasil.insertId
+            id: idBaru
         });
 
     } catch (error) {
@@ -632,17 +649,23 @@ app.post('/api/quiz-scores', verifyToken, async (req, res) => {
             });
         }
 
-        const [result] = await db.execute(
+        const [rows] = await db.execute(
+            'SELECT COALESCE(MAX(id), 0) + 1 AS idBaru FROM quiz_scores'
+        );
+
+        const idBaru = rows[0].idBaru;
+
+        await db.execute(
             `INSERT INTO quiz_scores
-            (user_id, nilai, jumlah_benar, jumlah_soal)
-            VALUES (?, ?, ?, ?)`,
-            [req.user.id, nilai, jumlah_benar, jumlah_soal]
+            (id, user_id, nilai, jumlah_benar, jumlah_soal)
+            VALUES (?, ?, ?, ?, ?)`,
+            [idBaru, req.user.id, nilai, jumlah_benar, jumlah_soal]
         );
 
         res.status(201).json({
             message: 'Nilai kuis berhasil disimpan!',
             quiz: {
-                id: result.insertId,
+                id: idBaru,
                 user_id: req.user.id,
                 nilai,
                 jumlah_benar,

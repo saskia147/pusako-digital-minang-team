@@ -105,7 +105,7 @@ app.post('/api/register', async (req, res) => {
         res.status(201).json({
             message: 'Registrasi berhasil!',
             user: {
-                id: idBaru,
+                id: hasil.insertId,
                 nama: nama.trim(),
                 email: emailBersih
             }

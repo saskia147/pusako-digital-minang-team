@@ -540,9 +540,20 @@ function openQuiz(level="Pemula"){
 async function submitContact(event){
  event.preventDefault();const form=event.currentTarget,button=form.querySelector('button[type="submit"]'),status=form.querySelector("#contact-status"),values=Object.fromEntries(new FormData(form));
  if(location.protocol==="file:"){status.textContent="Jalankan server Python sesuai petunjuk README, lalu buka situs melalui localhost.";return;}
- button.disabled=true;status.textContent="Mengirim pesan…";
- try{const response=await fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(values)});const result=await response.json();if(!response.ok){status.textContent=result.error||"Pesan belum terkirim. Silakan coba lagi.";return;}form.reset();status.textContent="Pesan berhasil diterima. Terima kasih telah menghubungi Pusako.";}
- catch{status.textContent="Server kontak belum dapat dihubungi. Periksa koneksi dan coba kembali.";}finally{button.disabled=false;}
+ button.disabled=true;status.textContent="Mengirim pesan…"
+try {
+  const endpoint = form.getAttribute("action") || "/api/kontak";
+
+  await window.PusakoAPI.post(endpoint, values);
+
+  form.reset();
+  status.textContent = "Pesan berhasil diterima. Terima kasih telah menghubungi Pusako.";
+} catch (error) {
+  status.textContent = error?.message || "Server kontak belum dapat dihubungi. Periksa koneksi dan coba kembali.";
+} finally {
+  button.disabled = false;
+}
+
 }
 function bindDictionaryInteractions(container=document){
  container.querySelectorAll("[data-save-word]").forEach(button=>button.addEventListener("click",()=>saveWord(button.dataset.saveWord)));

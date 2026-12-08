@@ -4,7 +4,7 @@
 
     // Base URL API
     const BASE_URL = (
-        window.PUSAKO_API_BASE_URL || window.location.origin
+        window.PUSAKO_API_BASE_URL || "https://crafty-willow-handyman.ngrok-free.dev"
     ).replace(/\/+$/, "");
 
     // Custom API Error
